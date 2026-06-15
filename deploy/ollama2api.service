@@ -1,0 +1,17 @@
+[Unit]
+Description=Ollama2API local gateway
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=geff
+WorkingDirectory=/home/geff/ollama2api
+EnvironmentFile=/home/geff/ollama2api/.env
+ExecStart=/home/geff/ollama2api/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8888
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+
